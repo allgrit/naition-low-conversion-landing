@@ -379,9 +379,9 @@
                             <input type="email" name="email" required autocomplete="email">
                         </label>
                         <label>
-                            Зачем вам курс — пара слов
-                            <textarea name="purpose" required></textarea>
-                            <span class="field-hint">Например: для работы · для семьи · вожу ребёнка · для дачи и поездок</span>
+                            Зачем вам курс — пара слов <span class="field-optional">(необязательно)</span>
+                            <textarea name="purpose"></textarea>
+                            <span class="field-hint">Можно пропустить. Например: для работы · для семьи · вожу ребёнка</span>
                         </label>
                         <button type="submit" class="btn btn-submit">Записаться на курс →</button>
                     </form>

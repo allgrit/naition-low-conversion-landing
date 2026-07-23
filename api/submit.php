@@ -33,10 +33,7 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-if ($purpose === '') {
-    echo json_encode(['ok' => false, 'error' => 'Укажите цель прохождения курса.'], JSON_UNESCAPED_UNICODE);
-    exit;
-}
+// «Цель» необязательна: сохраняем заявку и с пустым полем.
 
 try {
     ensureDatabaseReady();

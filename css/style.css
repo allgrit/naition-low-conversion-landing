@@ -399,6 +399,12 @@ img {
     color: #7a7a7a;
 }
 
+.field-optional {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #9a9a9a;
+}
+
 .btn-submit {
     width: 100%;
     margin-top: 4px;

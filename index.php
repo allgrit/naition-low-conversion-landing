@@ -9,16 +9,26 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
+    <div class="sticky-cta">
+        <div class="container sticky-cta-inner">
+            <span class="sticky-cta-text">Курс первой помощи · 15 августа · от 4 900 ₽</span>
+            <button type="button" class="btn btn-register sticky-cta-btn" data-plan="Базовый" data-price="4 900 ₽">Записаться</button>
+        </div>
+    </div>
+
     <header class="hero">
         <div class="container hero-content">
             <span class="hero-badge">Офлайн-курс · 15 августа 2026</span>
-            <h1>Первая помощь: практический курс для каждого</h1>
+            <h1>За один день научитесь спасать жизнь: СЛР, кровотечения, травмы</h1>
             <p class="hero-text">
-                Научитесь действовать уверенно в экстренной ситуации: остановить кровотечение,
+                Практический курс первой помощи с отработкой на манекенах: остановить кровотечение,
                 провести сердечно-легочную реанимацию, помочь при травмах и ожогах до приезда
-                медиков. Курс построен на практике с инструкторами, которые каждый день работают
-                с реальными вызовами.
+                медиков. Ведут инструкторы, которые каждый день работают с реальными вызовами.
             </p>
+            <div class="hero-cta">
+                <button type="button" class="btn btn-register hero-cta-btn" data-plan="Базовый" data-price="4 900 ₽">Записаться на курс</button>
+                <span class="hero-cta-note">Запись за 30 секунд · перезвоним в течение 15 минут</span>
+            </div>
             <div class="meta-grid">
                 <div class="meta-card">
                     <strong>Дата</strong>
@@ -302,7 +312,7 @@
                             <li>Сертификат и памятка</li>
                             <li>Кофе-брейки</li>
                         </ul>
-                        <button type="button" class="btn btn-register">Записаться</button>
+                        <button type="button" class="btn btn-register" data-plan="Базовый" data-price="4 900 ₽">Записаться на «Базовый»</button>
                     </article>
                     <article class="pricing-card featured">
                         <h3>Расширенный</h3>
@@ -312,7 +322,7 @@
                             <li>Набор перевязочных материалов</li>
                             <li>Дополнительный практический блок</li>
                         </ul>
-                        <button type="button" class="btn btn-register">Записаться</button>
+                        <button type="button" class="btn btn-register" data-plan="Расширенный" data-price="7 900 ₽">Выбрать «Расширенный»</button>
                     </article>
                     <article class="pricing-card">
                         <h3>Корпоративный</h3>
@@ -322,7 +332,7 @@
                             <li>Консультация для HR или руководителя</li>
                             <li>Отчёт о прохождении для работодателя</li>
                         </ul>
-                        <button type="button" class="btn btn-register">Записаться</button>
+                        <button type="button" class="btn btn-register" data-plan="Корпоративный" data-price="12 900 ₽">Оставить заявку</button>
                     </article>
                 </div>
             </div>
@@ -333,8 +343,15 @@
                 <div class="registration-panel">
                     <h2 class="section-title">Записаться на курс</h2>
                     <p class="section-lead">
-                        Оставьте заявку, и мы свяжемся с вами, чтобы подтвердить место и ответить на вопросы.
+                        Заполнение занимает меньше минуты — перезвоним в течение 15 минут, подтвердим место
+                        и ответим на вопросы. Поле «цель» — буквально пара слов, чтобы подобрать формат.
                     </p>
+                    <p class="reg-plan" id="selected-plan" hidden></p>
+                    <ul class="reg-benefits">
+                        <li>Перезвоним в течение 15 минут</li>
+                        <li>Заполнение — меньше минуты</li>
+                        <li>Осталось несколько мест на поток 15 августа</li>
+                    </ul>
                     <form class="form-grid" id="registration-form" action="api/submit.php" method="post">
                         <label>
                             Имя

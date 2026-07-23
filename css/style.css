@@ -8,6 +8,8 @@
     --text: #4a4a4a;
     --heading: #2d3436;
     --white: #ffffff;
+    --accent: #e2603f;
+    --accent-dark: #c94e30;
     --shadow: 0 12px 32px rgba(45, 52, 54, 0.08);
 }
 
@@ -21,6 +23,7 @@ html {
 
 body {
     margin: 0;
+    padding-top: 56px;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text);
     background: var(--bg-main);
@@ -315,21 +318,22 @@ img {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 14px 24px;
+    padding: 15px 28px;
     border: none;
     border-radius: 999px;
-    background: var(--blue);
-    color: var(--heading);
-    font-size: 1rem;
-    font-weight: 600;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(45, 52, 54, 0.12);
+    background: var(--accent-dark);
+    box-shadow: 0 12px 28px rgba(226, 96, 63, 0.28);
 }
 
 .btn-register {
@@ -397,6 +401,127 @@ img {
     font-size: 0.95rem;
 }
 
+/* Липкая CTA-панель — постоянный призыв на длинной странице */
+.sticky-cta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 14px rgba(45, 52, 54, 0.08);
+}
+
+.sticky-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+}
+
+.sticky-cta-text {
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.sticky-cta-btn {
+    width: auto;
+    padding: 10px 22px;
+    font-size: 0.98rem;
+    flex-shrink: 0;
+}
+
+/* CTA в первом экране — над сгибом */
+.hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 8px 0 4px;
+}
+
+.hero-cta-btn {
+    width: auto;
+    padding: 17px 36px;
+    font-size: 1.15rem;
+}
+
+.hero-cta-note {
+    color: #6c757d;
+    font-size: 0.98rem;
+}
+
+/* Выбранный тариф и оффер у формы */
+.reg-plan {
+    margin: 0 0 16px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--heading);
+    font-weight: 600;
+}
+
+.reg-benefits {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+}
+
+.reg-benefits li {
+    position: relative;
+    padding-left: 24px;
+    font-weight: 600;
+    color: var(--heading);
+    font-size: 0.95rem;
+}
+
+.reg-benefits li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* «Программа» — сворачиваемые модули вместо стены текста */
+.program-module p {
+    margin: 0;
+    max-height: 4.9em;
+    overflow: hidden;
+    position: relative;
+    transition: max-height 0.3s ease;
+}
+
+.program-module p::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.2em;
+    background: linear-gradient(transparent, var(--white));
+}
+
+.program-module.open p {
+    max-height: 80em;
+}
+
+.program-module.open p::after {
+    display: none;
+}
+
+.program-module h3 .toggle-hint {
+    float: right;
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
 @media (max-width: 720px) {
     .section {
         padding: 56px 0;
@@ -410,5 +535,39 @@ img {
     .registration-panel,
     .hero-note {
         padding: 24px;
+    }
+
+    .sticky-cta-text {
+        display: none;
+    }
+
+    .sticky-cta-inner {
+        justify-content: flex-end;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-cta-btn {
+        width: 100%;
+    }
+
+    .hero-cta-note {
+        text-align: center;
+    }
+
+    .reg-benefits {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .emotional-photo img {
+        height: min(45vh, 320px);
     }
 }

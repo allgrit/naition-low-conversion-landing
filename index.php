@@ -19,6 +19,10 @@
                 медиков. Курс построен на практике с инструкторами, которые каждый день работают
                 с реальными вызовами.
             </p>
+            <div class="hero-cta-wrap">
+                <a href="#registration" class="btn btn-register hero-cta">Записаться на курс</a>
+                <span class="hero-cta-note">Подтверждаем заявку звонком · заполнение займёт меньше минуты</span>
+            </div>
             <div class="meta-grid">
                 <div class="meta-card">
                     <strong>Дата</strong>
@@ -335,6 +339,11 @@
                     <p class="section-lead">
                         Оставьте заявку, и мы свяжемся с вами, чтобы подтвердить место и ответить на вопросы.
                     </p>
+                    <ul class="form-reassurance">
+                        <li>Перезвоним, чтобы подтвердить место</li>
+                        <li>Заполнение займёт меньше минуты</li>
+                        <li>Ни к чему не обязывает — просто бронь места</li>
+                    </ul>
                     <form class="form-grid" id="registration-form" action="api/submit.php" method="post">
                         <label>
                             Имя
@@ -350,7 +359,7 @@
                         </label>
                         <label>
                             Цель прохождения курса
-                            <textarea name="purpose" required></textarea>
+                            <textarea name="purpose" required placeholder="Одной строки достаточно — например: хочу уметь помочь близким"></textarea>
                         </label>
                         <button type="submit" class="btn">Отправить заявку</button>
                     </form>
@@ -365,6 +374,8 @@
             © 2026 Учебный центр «Спаси-Себя». Курс первой помощи, Москва.
         </div>
     </footer>
+
+    <a href="#registration" class="sticky-register" id="sticky-cta" aria-label="Записаться на курс">Записаться на курс</a>
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">

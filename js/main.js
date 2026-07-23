@@ -14,6 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Скрываем липкую кнопку, когда форма записи попадает в зону видимости —
+    // призыв не мешает, когда пользователь уже у формы.
+    const stickyCta = document.getElementById('sticky-cta');
+    if (stickyCta && registrationSection && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                stickyCta.classList.toggle('is-hidden', entry.isIntersecting);
+            });
+        }, { threshold: 0.15 });
+        observer.observe(registrationSection);
+    }
+
     if (!form) {
         return;
     }

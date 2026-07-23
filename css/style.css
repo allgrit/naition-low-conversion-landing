@@ -160,18 +160,23 @@ img {
     color: var(--heading);
 }
 
-.feature-card,
-.program-module,
-.injury-card {
+/* Ложная кликабельность убрана у .feature-card и .injury-card:
+   у карточек нет обработчика клика, cursor:pointer + hover-подъём вводили в
+   заблуждение (см. hypotheses.md, structural B3). .program-module — защищённый
+   класс (симулятор), поведение сохранено без изменений. */
+.program-module {
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.feature-card:hover,
-.program-module:hover,
-.injury-card:hover {
+.program-module:hover {
     transform: translateY(-3px);
     box-shadow: 0 16px 36px rgba(45, 52, 54, 0.12);
+}
+
+.feature-card,
+.injury-card {
+    cursor: default;
 }
 
 .program-list {
@@ -372,7 +377,7 @@ img {
 }
 
 .form-grid textarea {
-    min-height: 140px;
+    min-height: 92px;
     resize: vertical;
 }
 
@@ -397,6 +402,88 @@ img {
     font-size: 0.95rem;
 }
 
+/* --- Ранний CTA на первом экране (R1) --- */
+.hero-cta-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 4px 0 8px;
+}
+
+.hero-cta {
+    font-size: 1.1rem;
+    padding: 16px 34px;
+    background: var(--heading);
+    color: var(--white);
+}
+
+.hero-cta:hover {
+    background: #1f2527;
+    color: var(--white);
+}
+
+.hero-cta-note {
+    color: #6c757d;
+    font-size: 0.95rem;
+}
+
+/* --- Липкая кнопка «Записаться» (R2) --- */
+.sticky-register {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 26px;
+    border-radius: 999px;
+    background: var(--heading);
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 12px 28px rgba(45, 52, 54, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.sticky-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(45, 52, 54, 0.3);
+}
+
+.sticky-register.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+}
+
+/* --- Реассуранс у формы (R4) --- */
+.form-reassurance {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+}
+
+.form-reassurance li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--heading);
+    font-weight: 600;
+    font-size: 0.98rem;
+}
+
+.form-reassurance li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    color: #2e7d32;
+    font-weight: 700;
+}
+
 @media (max-width: 720px) {
     .section {
         padding: 56px 0;
@@ -410,5 +497,18 @@ img {
     .registration-panel,
     .hero-note {
         padding: 24px;
+    }
+
+    .hero-cta,
+    .sticky-register {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .sticky-register {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: auto;
     }
 }

@@ -376,8 +376,42 @@ img {
 }
 
 .form-grid textarea {
-    min-height: 140px;
+    min-height: 60px;
     resize: vertical;
+}
+
+.form-grid input:focus,
+.form-grid textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(226, 96, 63, 0.16);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field-hint {
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #7a7a7a;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 4px;
+}
+
+@keyframes reg-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(226, 96, 63, 0); }
+    50% { box-shadow: 0 0 0 5px rgba(226, 96, 63, 0.22); }
+}
+
+.form-grid input.pulse {
+    border-color: var(--accent);
+    animation: reg-pulse 1.3s ease 2;
 }
 
 .form-message {
@@ -570,4 +604,106 @@ img {
     .emotional-photo img {
         height: min(45vh, 320px);
     }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-stats {
+        gap: 10px;
+    }
+}
+
+/* Контекстный нудж «последний шаг» */
+.reg-laststep {
+    margin: 0 0 16px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: #fff2ee;
+    border: 1px solid rgba(226, 96, 63, 0.35);
+    color: var(--accent-dark);
+    font-weight: 600;
+}
+
+/* Соцдоказательство у формы */
+.reg-trust {
+    margin: 0 0 20px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--bg-soft);
+}
+
+.trust-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-bottom: 16px;
+}
+
+.trust-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.trust-stat strong {
+    font-size: 1.5rem;
+    color: var(--heading);
+    line-height: 1.1;
+}
+
+.trust-stat span {
+    font-size: 0.86rem;
+    color: #7a7a7a;
+}
+
+.trust-review {
+    margin: 0 0 14px;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+    font-style: italic;
+    color: var(--heading);
+}
+
+.trust-review cite {
+    display: block;
+    margin-top: 6px;
+    font-style: normal;
+    font-size: 0.88rem;
+    color: #7a7a7a;
+}
+
+.reg-scarcity {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+.reg-privacy {
+    margin: 0 0 20px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* FAQ у формы */
+.reg-faq {
+    margin-top: 22px;
+    display: grid;
+    gap: 10px;
+}
+
+.reg-faq details {
+    background: var(--bg-soft);
+    border-radius: 12px;
+    padding: 12px 18px;
+}
+
+.reg-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--heading);
+}
+
+.reg-faq details p {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
 }

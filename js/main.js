@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const message = document.getElementById('form-message');
     const registerButtons = document.querySelectorAll('.btn-register');
     const selectedPlan = document.getElementById('selected-plan');
+    const lastStep = document.getElementById('reg-laststep');
     const nameField = form ? form.querySelector('input[name="name"]') : null;
 
     const goal = (target) => {
@@ -23,15 +24,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedPlan.hidden = false;
             }
 
-            if (!registrationSection) {
-                return;
+            // Контекстный нудж: показываем, что остался один короткий шаг.
+            if (lastStep) {
+                lastStep.textContent = 'Отлично! Остался один шаг — 3 коротких поля, меньше минуты.';
+                lastStep.hidden = false;
             }
 
-            registrationSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-            // Разрываем тупик «клик по CTA → голая форма»: сразу ставим курсор в первое поле.
+            // Разрываем тупик «клик по CTA → голая форма»: центрируем на первом ПОЛЕ (не на заголовке),
+            // ставим курсор и подсвечиваем поле, чтобы снять барьер первого нажатия клавиши.
             if (nameField) {
-                window.setTimeout(() => nameField.focus({ preventScroll: true }), 450);
+                nameField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                window.setTimeout(() => {
+                    nameField.focus({ preventScroll: true });
+                    nameField.classList.add('pulse');
+                    window.setTimeout(() => nameField.classList.remove('pulse'), 2600);
+                }, 450);
+            } else if (registrationSection) {
+                registrationSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
         });
     });

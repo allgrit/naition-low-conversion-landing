@@ -347,31 +347,59 @@
                         и ответим на вопросы. Поле «цель» — буквально пара слов, чтобы подобрать формат.
                     </p>
                     <p class="reg-plan" id="selected-plan" hidden></p>
-                    <ul class="reg-benefits">
-                        <li>Перезвоним в течение 15 минут</li>
-                        <li>Заполнение — меньше минуты</li>
-                        <li>Осталось несколько мест на поток 15 августа</li>
-                    </ul>
+                    <p class="reg-laststep" id="reg-laststep" hidden></p>
+                    <div class="reg-trust">
+                        <div class="trust-stats">
+                            <div class="trust-stat"><strong>9 200+</strong><span>прошли курс</span></div>
+                            <div class="trust-stat"><strong>4.9★</strong><span>средняя оценка</span></div>
+                            <div class="trust-stat"><strong>15 мин</strong><span>перезвоним</span></div>
+                        </div>
+                        <blockquote class="trust-review">
+                            «Записалась с телефона за минуту, перезвонили сразу. На курсе дали потрогать всё руками —
+                            теперь не боюсь действовать в экстренной ситуации.»
+                            <cite>Анна, выпускница потока</cite>
+                        </blockquote>
+                        <p class="reg-scarcity">🔥 Осталось <strong>6 мест из 14</strong> на поток 15 августа</p>
+                    </div>
+                    <p class="reg-privacy">🔒 Телефон и e-mail — только чтобы подтвердить запись. Без спама, данные
+                        не передаём третьим лицам. Оплата через форму не проводится — заявка ни к чему не обязывает.</p>
                     <form class="form-grid" id="registration-form" action="api/submit.php" method="post">
+                        <div class="form-row">
+                            <label>
+                                Как к вам обращаться
+                                <input type="text" name="name" required autocomplete="name">
+                            </label>
+                            <label>
+                                Телефон для связи
+                                <input type="tel" name="phone" required autocomplete="tel">
+                            </label>
+                        </div>
                         <label>
-                            Имя
-                            <input type="text" name="name" required autocomplete="name">
-                        </label>
-                        <label>
-                            Телефон
-                            <input type="tel" name="phone" required autocomplete="tel">
-                        </label>
-                        <label>
-                            E-mail
+                            E-mail для деталей курса
                             <input type="email" name="email" required autocomplete="email">
                         </label>
                         <label>
-                            Цель прохождения курса
+                            Зачем вам курс — пара слов
                             <textarea name="purpose" required></textarea>
+                            <span class="field-hint">Например: для работы · для семьи · вожу ребёнка · для дачи и поездок</span>
                         </label>
-                        <button type="submit" class="btn">Отправить заявку</button>
+                        <button type="submit" class="btn btn-submit">Записаться на курс →</button>
                     </form>
                     <p class="form-message" id="form-message" aria-live="polite"></p>
+                    <div class="reg-faq">
+                        <details>
+                            <summary>Нужно ли платить прямо сейчас?</summary>
+                            <p>Нет. Вы оставляете заявку, мы перезваниваем, подтверждаем место и отвечаем на вопросы. Оплата — отдельно и по вашему решению.</p>
+                        </details>
+                        <details>
+                            <summary>Что будет после заявки?</summary>
+                            <p>В течение 15 минут вам позвонит куратор, подтвердит участие в потоке 15 августа и пришлёт программу.</p>
+                        </details>
+                        <details>
+                            <summary>Что именно будем отрабатывать?</summary>
+                            <p>СЛР, остановку кровотечений, помощь при травмах и ожогах — на манекенах и в парах под контролем инструктора.</p>
+                        </details>
+                    </div>
                 </div>
             </div>
         </section>
